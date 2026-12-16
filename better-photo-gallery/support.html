@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support — Better Photo Gallery | Gambit LLC</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f6fc;
+      --card: rgba(255, 255, 255, 0.84);
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0b0e14;
+      --muted: #475063;
+      --accent: #2563eb;
+      --accent-bg: rgba(37, 99, 235, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #07090f;
+        --card: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.14);
+        --text: #f9fafb;
+        --muted: #b3bac9;
+        --accent: #3b82f6;
+        --accent-bg: rgba(59, 130, 246, 0.18);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    .hero, section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(18px);
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 8px; font-size: 17px; }
+    p { color: var(--muted); margin: 0 0 8px; font-size: 15px; }
+    a { color: var(--accent); text-decoration: none; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <h1>Better Photo Gallery — Support</h1>
+      <p>Need help with folders, backups, Locked Folders, or importing from your phone? Reach out anytime.</p>
+      <a class="btn" href="mailto:support@gambitapplications.com">Email Support</a>
+    </div>
+
+    <section>
+      <h2>How do I move photos to a new phone?</h2>
+      <p>Open <strong>Settings → Export Full Backup</strong> to create a standard ZIP archive containing all folders, photos, videos, and notes, and save it to Files, iCloud Drive, Google Drive, or a computer. On your new phone, open <strong>Settings → Restore From Backup</strong> and select that ZIP file.</p>
+    </section>
+
+    <section>
+      <h2>How do Locked Folders work?</h2>
+      <p>Tap <strong>Locked</strong> on Home and verify with Face ID, Touch ID, fingerprint, or your device passcode. Locked folders are hidden from Home, Search, Favorites, Memories, and regular Trash. You can configure the auto-lock timer in <strong>Settings → Auto-Lock Delay</strong>.</p>
+    </section>
+
+    <section>
+      <h2>Can Gambit recover deleted photos?</h2>
+      <p>Deleted items remain recoverable in <strong>Trash</strong> for your chosen retention window (7, 30, or 90 days in Settings). Because Better Photo Gallery is 100% on-device with no cloud servers, items permanently deleted from Trash or lost by uninstalling the app cannot be recovered by Gambit.</p>
+    </section>
+
+    <section>
+      <h2>Contact Gambit LLC</h2>
+      <p>Email: <a href="mailto:support@gambitapplications.com">support@gambitapplications.com</a></p>
+    </section>
+
+    <section id="giving-back">
+      <h2>Giving Back — The Blue Bag Project</h2>
+      <p>Gambit proudly supports <strong>The Blue Bag Project</strong> (in partnership with WeCareJax), delivering backpacks filled with practical comfort items to neighbors starting cancer treatment.</p>
+      <a class="btn" href="https://givebutter.com/the-blue-bag-project" target="_blank" rel="noopener noreferrer">Donate to The Blue Bag Project →</a>
+    </section>
+
+    <footer>
+      <a href="/better-photo-gallery/privacy/">Privacy Policy</a> · <a href="/better-photo-gallery/terms/">Terms of Use</a> · <a href="https://givebutter.com/the-blue-bag-project" target="_blank" rel="noopener noreferrer">Giving Back: The Blue Bag Project</a> · © 2026 Gambit LLC
+    </footer>
+  </main>
+</body>
+</html>
