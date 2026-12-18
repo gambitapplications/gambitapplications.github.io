@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Gambit insurance demos</title>
+<style>
+  :root { --navy: #1b2a4a; --teal: #0f766e; --line: #d5dce6; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--navy);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main, header, footer { max-width: 40rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 2rem); }
+  header { padding-top: clamp(1.5rem, 6vw, 3rem); }
+  footer { padding-bottom: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 2.5rem; }
+  h1, h2, legend { font-family: Georgia, "Times New Roman", serif; color: var(--navy); line-height: 1.2; }
+  h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); margin: 0 0 .5rem; }
+  h2 { font-size: 1.4rem; margin: 2.25rem 0 .5rem; padding-top: 1rem; border-top: 3px solid var(--teal); }
+  .lede { font-size: 1.15rem; margin: 0; }
+  a { color: var(--teal); text-underline-offset: .15em; }
+  a:hover { color: var(--navy); }
+  ul.demos { padding-left: 1.25rem; }
+  ul.demos li { margin: .35rem 0; }
+  fieldset { border: 0; margin: 1rem 0; padding: 0; min-width: 0; }
+  legend { font-size: 1.15rem; font-weight: 700; padding: 0; margin-bottom: .5rem; }
+  .opt, .consent {
+    display: flex; align-items: flex-start; gap: .75rem;
+    width: 100%; margin: 0 0 .5rem; padding: .85rem 1rem;
+    border: 1px solid var(--line); border-radius: .5rem; cursor: pointer;
+  }
+  .opt:has(input:checked), .consent:has(input:checked) { border-color: var(--teal); background: #f0f8f7; }
+  .opt:has(input:focus-visible), .consent:has(input:focus-visible) { outline: 3px solid var(--teal); outline-offset: 2px; }
+  input[type="radio"], input[type="checkbox"] { flex: none; width: 1.25rem; height: 1.25rem; margin: .2rem 0 0; accent-color: var(--teal); }
+  button {
+    font: inherit; font-weight: 600; color: #fff; background: var(--teal);
+    border: 2px solid var(--teal); border-radius: .5rem; padding: .7rem 1.25rem; cursor: pointer;
+  }
+  button:hover { background: var(--navy); border-color: var(--navy); }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  #error { color: #9b1c1c; font-weight: 600; margin: .75rem 0 0; min-height: 0; }
+  #status { margin: .75rem 0 0; }
+  pre {
+    white-space: pre-wrap; overflow-wrap: anywhere; margin: .25rem 0 1.25rem;
+    padding: .85rem 1rem; background: #f6f8fb; border: 1px solid var(--line); border-radius: .5rem;
+    font: .95rem/1.55 ui-monospace, Menlo, Consolas, monospace;
+  }
+  code { font: .95em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; background: #f6f8fb; padding: .1em .3em; border-radius: .25rem; }
+  h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; margin: 1.25rem 0 .25rem; }
+summary{cursor:pointer;color:var(--teal);font-weight:600;padding:.7rem 0}ul.demos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:12px}ul.demos a{display:block;background:#e8f6f4;border-radius:10px;padding:16px;font-weight:600} h2{margin-top:1.3rem}p{margin:.65rem 0}</style>
+</head>
+<body>
+<header>
+  <h1>Gambit insurance demos</h1>
+  <p class="lede">Try a workflow or request a copy by email.</p>
+</header>
+<main>
+  <section aria-labelledby="try">
+    <h2 id="try">Try the demos</h2>
+    <p>Each demo includes a short walkthrough, an interactive example and a one-page guide.</p>
+    <ul class="demos">
+      <li><a href="/demos/flood-quote/">Flood quote demo</a></li>
+      <li><a href="/demos/equine-checklist/">Equine checklist demo</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="ask">
+    <h2 id="ask">Get a demo by email</h2>
+    <p>Choose one workflow and tick the box. The button opens a draft in your email app. You review it and send it yourself.</p>
+    <fieldset id="choose" role="radiogroup" aria-required="true">
+      <legend>Which workflow?</legend>
+      <label class="opt" for="wf-flood"><input type="radio" name="workflow" value="flood-quote" id="wf-flood"><span>Flood quote</span></label>
+      <label class="opt" for="wf-equine"><input type="radio" name="workflow" value="equine-checklist" id="wf-equine"><span>Equine checklist</span></label>
+    </fieldset>
+    <label class="consent" for="consent"><input type="checkbox" id="consent" aria-required="true"><span>Gambit may email me to confirm my request and send the demo I chose. Please leave me off marketing lists.</span></label>
+    <p><button type="button" id="open-draft">Open email draft</button></p>
+    <p id="error" role="alert"></p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <noscript><p>The button needs JavaScript. Use the text below in any email app.</p></noscript>
+  </section>
+
+  <section aria-labelledby="webmail"><details><summary id="webmail">Using webmail? Copy a request</summary>
+
+    <p>Copy the text below into a new message in any email app. Send it to <code id="fallback-address">alex@gambitapplications.com</code>.</p>
+    <h3>Flood quote</h3>
+    <p>Subject: <code id="fallback-subject-flood-quote">Gambit demo request: Flood quote workflow</code></p>
+    <pre id="fallback-body-flood-quote">Hello Gambit,
+
+I’d like the flood quote walkthrough.
+
+Please email me to confirm this request first. Once I confirm, send just the demo and guide.
+
+Please leave me off marketing lists.</pre>
+    <h3>Equine checklist</h3>
+    <p>Subject: <code id="fallback-subject-equine-checklist">Gambit demo request: Equine checklist workflow</code></p>
+    <pre id="fallback-body-equine-checklist">Hello Gambit,
+
+I’d like the equine checklist walkthrough.
+
+Please email me to confirm this request first. Once I confirm, send just the demo and guide.
+
+Please leave me off marketing lists.</pre>
+  </details></section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">What happens next</h2>
+    <p>Nothing is sent from this page.</p>
+    <p>Only the email that actually reaches alex@gambitapplications.com counts as a request.</p>
+    <p>Gambit will ask you to confirm by replying from the same email address.</p>
+    <p>After you confirm, we’ll send one email with the demo and its one-page guide. We won’t add you to a marketing list.</p>
+  </section>
+
+  <section aria-labelledby="cancel">
+    <h2 id="cancel">How to cancel</h2>
+    <p>Before sending: close or delete the draft. Nothing reaches Gambit.</p>
+    <p>After sending: do not answer the confirmation request. Without that confirmation, your request does not go ahead.</p>
+  </section>
+</main>
+<footer>
+  <a href="/privacy.html">Privacy</a>
+</footer>
+<script>
+const ADDRESS = 'alex@gambitapplications.com';
+const REQUESTS = Object.freeze(Object.assign(Object.create(null), {
+  'flood-quote': Object.freeze({
+    subject: 'Gambit demo request: Flood quote workflow',
+    body: 'Hello Gambit,\n\nI’d like the flood quote walkthrough.\n\nPlease email me to confirm this request first. Once I confirm, send just the demo and guide.\n\nPlease leave me off marketing lists.'
+  }),
+  'equine-checklist': Object.freeze({
+    subject: 'Gambit demo request: Equine checklist workflow',
+    body: 'Hello Gambit,\n\nI’d like the equine checklist walkthrough.\n\nPlease email me to confirm this request first. Once I confirm, send just the demo and guide.\n\nPlease leave me off marketing lists.'
+  })
+}));
+
+function buildMailto(choice, consent) {
+  if (consent !== true) return null;
+  if (typeof choice !== 'string' || !Object.hasOwn(REQUESTS, choice)) return null;
+  const r = REQUESTS[choice];
+  return 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(r.subject) +
+    '&body=' + encodeURIComponent(r.body.replace(/\n/g, '\r\n'));
+}
+
+function onOpenDraft() {
+  const error = document.getElementById('error');
+  const status = document.getElementById('status');
+  const radio = document.querySelector('input[name="workflow"]:checked');
+  const consent = document.getElementById('consent');
+  status.textContent = '';
+  if (!radio || buildMailto(radio.value, true) === null) {
+    error.textContent = 'Choose a workflow first.';
+    document.getElementById('wf-flood').focus();
+    return;
+  }
+  const url = buildMailto(radio.value, consent.checked === true);
+  if (url === null) {
+    error.textContent = 'Tick the consent box to continue.';
+    consent.focus();
+    return;
+  }
+  error.textContent = '';
+  status.textContent = 'Your email app should open with a draft. Nothing has been sent. Review it, then press Send in your email app if you want to go ahead.';
+  window.location.href = url;
+}
+
+document.getElementById('open-draft').addEventListener('click', onOpenDraft);
+</script>
+</body>
+</html>
