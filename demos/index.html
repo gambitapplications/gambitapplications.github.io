@@ -76,7 +76,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:600;padding:.7rem 0}ul.demo
       <label class="opt" for="wf-flood"><input type="radio" name="workflow" value="flood-quote" id="wf-flood"><span>Flood quote</span></label>
       <label class="opt" for="wf-equine"><input type="radio" name="workflow" value="equine-checklist" id="wf-equine"><span>Equine checklist</span></label>
     </fieldset>
-    <label class="consent" for="consent"><input type="checkbox" id="consent" aria-required="true"><span>Gambit may email me to confirm my request and send the demo I chose. Please leave me off marketing lists.</span></label>
+    <label class="consent" for="consent"><input type="checkbox" id="consent" aria-required="true"><span>Send me one email with the demo I chose and its one-page guide. Please leave me off marketing lists.</span></label>
     <p><button type="button" id="open-draft">Open email draft</button></p>
     <p id="error" role="alert"></p>
     <p id="status" role="status" aria-live="polite"></p>
@@ -92,7 +92,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:600;padding:.7rem 0}ul.demo
 
 I’d like the flood quote walkthrough.
 
-Please email me to confirm this request first. Once I confirm, send just the demo and guide.
+Please send one email with the demo link and its one-page guide.
 
 Please leave me off marketing lists.</pre>
     <h3>Equine checklist</h3>
@@ -101,7 +101,7 @@ Please leave me off marketing lists.</pre>
 
 I’d like the equine checklist walkthrough.
 
-Please email me to confirm this request first. Once I confirm, send just the demo and guide.
+Please send one email with the demo link and its one-page guide.
 
 Please leave me off marketing lists.</pre>
   </details></section>
@@ -110,14 +110,14 @@ Please leave me off marketing lists.</pre>
     <h2 id="next">What happens next</h2>
     <p>Nothing is sent from this page.</p>
 <!--email_off-->    <p>Only the email that actually reaches alex@gambitapplications.com counts as a request.</p><!--/email_off-->
-    <p>Gambit will ask you to confirm by replying from the same email address.</p>
-    <p>After you confirm, we’ll send one email with the demo and its one-page guide. We won’t add you to a marketing list.</p>
+    <p>We’ll reply to the address you use to send your request.</p>
+    <p>Our one email will link directly to the demo and its one-page guide. We won’t add you to a marketing list.</p>
   </section>
 
   <section aria-labelledby="cancel">
     <h2 id="cancel">How to cancel</h2>
-    <p>Before sending: close or delete the draft. Nothing reaches Gambit.</p>
-    <p>After sending: do not answer the confirmation request. Without that confirmation, your request does not go ahead.</p>
+    <p>To cancel before sending, close or delete the draft.</p>
+    <p>If you change your mind after sending, email us in the same thread to withdraw your request.</p>
   </section>
 </main>
 <footer>
@@ -128,11 +128,11 @@ const ADDRESS = 'alex@gambitapplications.com';
 const REQUESTS = Object.freeze(Object.assign(Object.create(null), {
   'flood-quote': Object.freeze({
     subject: 'Gambit demo request: Flood quote workflow',
-    body: 'Hello Gambit,\n\nI’d like the flood quote walkthrough.\n\nPlease email me to confirm this request first. Once I confirm, send just the demo and guide.\n\nPlease leave me off marketing lists.'
+    body: 'Hello Gambit,\n\nI’d like the flood quote walkthrough.\n\nPlease send one email with the demo link and its one-page guide.\n\nPlease leave me off marketing lists.'
   }),
   'equine-checklist': Object.freeze({
     subject: 'Gambit demo request: Equine checklist workflow',
-    body: 'Hello Gambit,\n\nI’d like the equine checklist walkthrough.\n\nPlease email me to confirm this request first. Once I confirm, send just the demo and guide.\n\nPlease leave me off marketing lists.'
+    body: 'Hello Gambit,\n\nI’d like the equine checklist walkthrough.\n\nPlease send one email with the demo link and its one-page guide.\n\nPlease leave me off marketing lists.'
   })
 }));
 
