@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 540 720] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2110 >>
+stream
+1.000 1.000 1.000 rg 0 0 540 720 re f
+0.894 0.965 0.988 rg 0 610 540 110 re f
+BT 0.071 0.224 0.333 rg /F2 11 Tf 36 690 Td (After-hours quote  /  Sample workflow) Tj ET
+BT 0.071 0.224 0.333 rg /F3 24 Tf 36 650 Td (A 7:15 PM request, ready by morning) Tj ET
+0.894 0.965 0.988 rg 36 520 468 62 re f
+0.027 0.373 0.510 rg 36 520 5 62 re f
+BT 0.027 0.373 0.510 rg /F2 14 Tf 54 560 Td (1  7:15 PM request arrives) Tj ET
+BT 0.071 0.224 0.333 rg /F1 10 Tf 54 538 Td (A home and auto quote request comes in after the office closes.) Tj ET
+0.027 0.373 0.510 rg 262 514 m 278 514 l 270 502 l f
+0.894 0.965 0.988 rg 36 422 468 62 re f
+0.027 0.373 0.510 rg 36 422 5 62 re f
+BT 0.027 0.373 0.510 rg /F2 14 Tf 54 462 Td (2  A few quick questions) Tj ET
+BT 0.071 0.224 0.333 rg /F1 10 Tf 54 440 Td (What to quote, best callback number, anything to know.) Tj ET
+0.027 0.373 0.510 rg 262 416 m 278 416 l 270 404 l f
+0.894 0.965 0.988 rg 36 324 468 62 re f
+0.027 0.373 0.510 rg 36 324 5 62 re f
+BT 0.027 0.373 0.510 rg /F2 14 Tf 54 364 Td (3  Summary is prepared) Tj ET
+BT 0.071 0.224 0.333 rg /F1 10 Tf 54 342 Td (Request, time received, callback number and notes in one place.) Tj ET
+0.027 0.373 0.510 rg 262 318 m 278 318 l 270 306 l f
+0.894 0.965 0.988 rg 36 226 468 62 re f
+0.027 0.373 0.510 rg 36 226 5 62 re f
+BT 0.027 0.373 0.510 rg /F2 14 Tf 54 266 Td (4  Morning callback booked) Tj ET
+BT 0.071 0.224 0.333 rg /F1 10 Tf 54 244 Td (Wed 9:00 AM with a licensed producer. Nothing to retype.) Tj ET
+0.894 0.965 0.988 rg 36 140 468 76 re f
+BT 0.071 0.224 0.333 rg /F2 13 Tf 54 192 Td (What stays true) Tj ET
+BT 0.071 0.224 0.333 rg /F1 11 Tf 54 172 Td (No access to your agency system or policy files.) Tj ET
+BT 0.071 0.224 0.333 rg /F1 11 Tf 54 154 Td (Never quotes, binds or advises. A licensed person reviews every request.) Tj ET
+0.741 0.859 0.906 rg 36 100 468 1 re f
+BT 0.071 0.224 0.333 rg /F1 9 Tf 36 78 Td (Interactive Preview - Built for after-hours quote requests by Gambit Applications \(Sample Data\)) Tj ET
+BT 0.071 0.224 0.333 rg /F1 10 Tf 36 62 Td (No agency affiliation. Nothing is submitted or saved.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Title (After-hours quote | Sample workflow) /Author (Gambit) >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000261 00000 n 
+0000002423 00000 n 
+0000002520 00000 n 
+0000002622 00000 n 
+0000002720 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 8 0 R >>
+startxref
+2803
+%%EOF
