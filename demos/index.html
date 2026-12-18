@@ -70,7 +70,8 @@ summary{cursor:pointer;color:var(--teal);font-weight:600;padding:.7rem 0}ul.demo
 
   <section aria-labelledby="ask">
     <h2 id="ask">Get a demo by email</h2>
-    <p>Choose one workflow and tick the box. The button opens a draft in your email app. You review it and send it yourself.</p>
+    <p>Email delivery is pending activation. You can watch either demo and download its guide above right now.</p>
+    <p>Use your U.S. independent insurance agency’s work email. Personal email accounts aren’t eligible. Choose one workflow and tick the box. The button opens a draft in your email app. You review it and send it yourself.</p>
     <fieldset id="choose" role="radiogroup" aria-required="true">
       <legend>Which workflow?</legend>
       <label class="opt" for="wf-flood"><input type="radio" name="workflow" value="flood-quote" id="wf-flood"><span>Flood quote</span></label>
@@ -85,9 +86,9 @@ summary{cursor:pointer;color:var(--teal);font-weight:600;padding:.7rem 0}ul.demo
 
   <section aria-labelledby="webmail"><details><summary id="webmail">Using webmail? Copy a request</summary>
 
-<!--email_off-->    <p>Copy the text below into a new message in any email app. Send it to <code id="fallback-address">alex@gambitapplications.com</code>.</p><!--/email_off-->
+<!--email_off-->    <p>Copy the text below into a new message in any email app. Send it to <code id="fallback-address">alex@team.workwithgambit.com</code>.</p><!--/email_off-->
     <h3>Flood quote</h3>
-    <p>Subject: <code id="fallback-subject-flood-quote">Gambit demo request: Flood quote workflow</code></p>
+    <p>Subject: <code id="fallback-subject-flood-quote">Demo request [GD-FQ]</code></p>
     <pre id="fallback-body-flood-quote">Hello Gambit,
 
 I’d like the flood quote walkthrough.
@@ -96,7 +97,7 @@ Please send one email with the demo link and its one-page guide.
 
 Please leave me off marketing lists.</pre>
     <h3>Equine checklist</h3>
-    <p>Subject: <code id="fallback-subject-equine-checklist">Gambit demo request: Equine checklist workflow</code></p>
+    <p>Subject: <code id="fallback-subject-equine-checklist">Demo request [GD-EQ]</code></p>
     <pre id="fallback-body-equine-checklist">Hello Gambit,
 
 I’d like the equine checklist walkthrough.
@@ -109,7 +110,7 @@ Please leave me off marketing lists.</pre>
   <section aria-labelledby="next">
     <h2 id="next">What happens next</h2>
     <p>Nothing is sent from this page.</p>
-<!--email_off-->    <p>Only the email that actually reaches alex@gambitapplications.com counts as a request.</p><!--/email_off-->
+<!--email_off-->    <p>Only the email that actually reaches alex@team.workwithgambit.com counts as a request.</p><!--/email_off-->
     <p>We’ll reply to the address you use to send your request.</p>
     <p>Our one email will link directly to the demo and its one-page guide. We won’t add you to a marketing list.</p>
   </section>
@@ -124,14 +125,14 @@ Please leave me off marketing lists.</pre>
   <a href="/privacy.html">Privacy</a>
 </footer>
 <script>
-const ADDRESS = 'alex@gambitapplications.com';
+const ADDRESS = 'alex@team.workwithgambit.com';
 const REQUESTS = Object.freeze(Object.assign(Object.create(null), {
   'flood-quote': Object.freeze({
-    subject: 'Gambit demo request: Flood quote workflow',
+    subject: 'Demo request [GD-FQ]',
     body: 'Hello Gambit,\n\nI’d like the flood quote walkthrough.\n\nPlease send one email with the demo link and its one-page guide.\n\nPlease leave me off marketing lists.'
   }),
   'equine-checklist': Object.freeze({
-    subject: 'Gambit demo request: Equine checklist workflow',
+    subject: 'Demo request [GD-EQ]',
     body: 'Hello Gambit,\n\nI’d like the equine checklist walkthrough.\n\nPlease send one email with the demo link and its one-page guide.\n\nPlease leave me off marketing lists.'
   })
 }));
