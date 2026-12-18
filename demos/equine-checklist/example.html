@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gambit | Equine</title><style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 var(--font-sans,system-ui);color:var(--foreground,#163039)}
+main{max-width:670px;margin:auto}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
+button{background:none;border:0;padding:0 10px;font-weight:600}
+button:focus-visible,select:focus-visible{outline:3px solid #e78217;outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+nav{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+nav button{color:var(--foreground,#163039);border:1px solid var(--border,#cedbdc);border-radius:30px;padding:6px 16px}
+nav button[aria-pressed=true]{background:var(--foreground,#163039);color:var(--background,#fff)}
+section{--ink:#123955;--accent:#075f82;--soft:#e4f6fc;--rule:#bddbe7;background:#fff;color:var(--ink);border-radius:var(--radius,16px);overflow:hidden;border:1px solid var(--rule)}
+#barn{--ink:#133f38;--accent:#1a6b55;--soft:#e3f3e9;--rule:#c4dfd1}
+header{position:relative;background:var(--soft);padding:19px 20px 17px;isolation:isolate}
+header svg{position:absolute;bottom:0;right:0;width:120px;max-width:30%;height:auto;color:var(--accent);z-index:-1}
+header span,footer{font-size:12px;font-weight:600;letter-spacing:.1px}
+h1,h2,p{margin:0}h1{font:normal clamp(25px,5.7vw,36px)/1.12 Georgia,serif;margin:9px 0 0;letter-spacing:-.65px;max-width:76%;text-wrap:balance}h2{font-size:19px;line-height:1.23;letter-spacing:-.35px}p{margin:8px 0 12px}b,strong{font-weight:650}
+.core{padding:18px 20px 16px}
+.switch{display:flex;padding:3px;border-radius:10px;background:var(--soft);gap:4px;margin-bottom:15px}
+.switch button{flex:1;border-radius:8px;font-size:14px}
+.switch [aria-pressed=true],.primary{background:var(--accent);color:white}
+.path{font-size:13px;color:var(--accent);font-weight:600;min-height:21px;margin-bottom:9px}
+.primary,.second{display:block;border-radius:9px;width:100%;min-height:46px;font-weight:600;padding:10px}
+.second{color:var(--accent);margin-top:5px}
+small{display:block;font-size:13px;line-height:1.4}
+aside{background:var(--soft);padding:14px 16px;border-radius:10px;margin:12px 0 0;font-size:14px}
+aside b{display:block;margin-bottom:3px}
+footer{border-top:1px solid var(--rule);padding:13px 20px 15px;line-height:1.45;font-weight:400}
+select{display:block;width:100%;margin:6px 0 14px;min-height:48px;padding:9px 12px;border:1px solid var(--accent);background:white;border-radius:8px;font-size:16px}
+label{font-weight:600;font-size:14px}
+.row,.total,.labelrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row{min-height:65px;border-bottom:1px solid var(--rule);padding:6px 0}
+.row b{display:block}.row small{font-size:12px}
+.step{display:flex;align-items:center;justify-content:space-between;min-width:138px}
+.step button{background:var(--soft);border:1px solid var(--rule);border-radius:50%;width:44px;font-size:22px;line-height:1}
+.step output{min-width:40px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums;font-weight:600}
+.total{margin:14px 0 7px}.total strong{font:normal 32px Georgia,serif}.total span{font-size:14px;font-weight:600}
+#strip{display:flex;gap:3px;min-height:19px;margin:0 0 9px}#strip i{flex:1;background:var(--accent);border-radius:2px}
+#strip .boarded{background:#9ac4ac}#strip .training{background:repeating-linear-gradient(135deg,#40866d 0 3px,#b1dbc4 3px 6px)}
+#strip .large{flex:var(--n)}
+.reset{color:var(--accent);font-size:13px;text-decoration:underline;padding:0 2px}
+#brief{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:430px){body{font-size:14px}.core{padding:14px 16px}header,footer{padding-left:16px;padding-right:16px}h1{font-size:26px}header svg{max-width:25%}.step{min-width:130px}.step output{min-width:38px}.switch button{padding:5px 6px}.row{min-height:59px}.row small{max-width:170px}}
+@media(prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}
+body{background:#edf2f4;padding:12px}main{max-width:540px}section{border-radius:16px}</style><main><section id="barn"><header><span>Equine insurance &nbsp; / &nbsp; Sample workflow</span><h1>How many horses are here?</h1><svg viewBox="0 0 132 105" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M21 96V50l13-21 29-13 29 13 14 21v46M13 54l16-29L63 9l34 16 16 29M0 96h132M41 96V54h44v42M41 54l44 42M85 54 41 96M56 29h14v13H56zM5 68v28M119 68v28M0 77h21m85 0h26M0 88h21m85 0h26"/></svg></header><div class="core"><div class="labelrow"><h2>Barn count</h2><button class="reset" onclick="resetBarn()">Reset example</button></div><div class="row"><div><b>Barn owned</b><small>Owned by the business</small></div><div class="step"><button aria-label="Subtract one from Barn owned" id="ownMinus" onclick="adjust('own',-1)">−</button><output id="own" aria-label="Barn owned"></output><button aria-label="Add one to Barn owned" id="ownPlus" onclick="adjust('own',1)">+</button></div></div><div class="row"><div><b>Boarded</b><small>Owned by clients</small></div><div class="step"><button aria-label="Subtract one from Boarded" id="boardMinus" onclick="adjust('board',-1)">−</button><output id="board" aria-label="Boarded"></output><button aria-label="Add one to Boarded" id="boardPlus" onclick="adjust('board',1)">+</button></div></div><div class="row"><div><b>In training</b><small>Of the boarded horses</small></div><div class="step"><button aria-label="Subtract one from In training" id="trainMinus" onclick="adjust('train',-1)">−</button><output id="train" aria-label="In training"></output><button aria-label="Add one to In training" id="trainPlus" onclick="adjust('train',1)">+</button></div></div>
+<div class="total"><strong id="total"></strong><span id="subset"></span></div><div id="strip" aria-hidden="true"></div>
+<small id="reason" aria-live="polite"></small><aside id="brief" aria-live="polite"></aside>
+<button class="primary" style="margin-top:14px" id="make" onclick="showNote()">Prepare the agent’s note</button></div><footer><span id="gambit-preview-banner">Interactive Preview · Built for barn owners by Gambit Applications (Sample Data)</span><br>No agency affiliation. Nothing is submitted or saved.</footer></section></main><script>
+const $=s=>document.getElementById(s)
+let direct=false
+function route(d){direct=d;$('orig').setAttribute('aria-pressed',String(!d));$('new').setAttribute('aria-pressed',String(d));draw('start')}
+function draw(s){
+ const screen=$('screen')
+ let banner=(a)=>'<div class="path">'+a+'</div>'
+ let action=(id,txt)=>'<button class="primary" id="'+id+'">'+txt+'</button>'
+ let explain=(name,txt)=>'<aside><b>'+name+'</b>'+txt+'</aside>'
+ let restart='<button class="second" id="resetFlow">Start over</button>'
+ let page=''
+ if(s==='start'||s==='returned'){
+  const back=s==='returned'
+  page=banner(back?'Flood → All quotes → Flood':'Start on the flood page')+'<h2>Looking for a flood quote?</h2><p>Choose the main button as a buyer who already knows which coverage they want.</p>'+action('go','Get a quote →')+(direct?'<button id="alternate" class="second">Explore other options</button>':'')
+  page+=back?explain('Back at the start','That menu link returns to the flood page. Try the proposed route to go straight to the form.'):direct?explain('Proposed change','Keep other coverage choices available below the main button.'):explain('One route through the site','This is a simplified reconstruction of the links. A visitor can also use the embedded form.')
+ }else if(s==='list'){
+  page=banner('Flood → All quotes')+'<h2>Choose an insurance option</h2><p>The general quote page also has a product menu. Try the flood link in that menu.</p>'+action('pick','Flood insurance →')+restart+explain('What changed?','The buyer left the flood page. This example follows just one possible route.')
+ }else if(s==='form'){
+  page=banner('Flood → Request form')+'<h2>Flood quote request</h2><p>The coverage choice stays with the buyer. Try a sample request.</p><label for="why">What prompted the request?</label><select id="why"><option>Buying a home</option><option>Reviewing an existing policy</option><option>Exploring flood coverage</option></select>'+action('makeNote','Preview the agent’s note')+restart+explain('Sample form','This illustrates the proposed interaction. No real customer information is needed.')
+ }else if(s==='note'){
+  const choice=$('why').value
+  page=banner('Sample request → Agent review')+'<h2>Flood insurance inquiry</h2>'+explain('Buyer’s reason',choice)+'<p>The agent can start with the flood question and confirm what the buyer needs. Coverage and timing stay with the agent.</p>'+action('again','Try another sample')+restart
+ }
+ screen.innerHTML=page
+ const next=(id,dest)=>{if($(id))$(id).onclick=()=>{draw(dest);screen.querySelector('h2').tabIndex=-1;screen.querySelector('h2').focus({preventScroll:true})}}
+ next('go',direct?'form':'list');next('alternate','list');next('pick',direct?'form':'returned');next('makeNote','note');next('again','form');next('resetFlow','start')
+}
+let values={},hasNote=false
+function resetBarn(){values={own:4,board:16,train:6};hasNote=false;paint()}
+function adjust(key,n){
+ let max=key==='train'?values.board:999
+ if(values[key]+n<0||values[key]+n>max)return
+ values[key]+=n
+ const clamp=values.train>values.board
+ if(clamp)values.train=values.board
+ hasNote=false;paint(clamp)
+}
+function paint(clamp=false){
+ const {own,board,train}=values
+ for(const k in values){$(k).textContent=values[k];$(k+'Minus').disabled=values[k]===0;$(k+'Plus').disabled=values[k]===(k==='train'?board:999)}
+ const count=own+board
+ $('total').textContent=count+(count===1?' horse':' horses')
+ $('subset').textContent=train+' in training'
+ $('reason').textContent=clamp?'Training count reduced to match the boarded count. Review it before continuing.':'Training is an activity. These horses are already counted under boarded.'
+ $('strip').replaceChildren()
+ for(const [kind,n] of [['owned',own],['boarded',board-train],['training',train]]){
+   for(let i=0;i<(count>36?Number(n>0):n);i++){let el=document.createElement('i');el.className=kind+(count>36?' large':'');el.style.setProperty('--n',n);$('strip').appendChild(el)}
+ }
+ $('brief').hidden=!hasNote;$('make').hidden=hasNote;$('make').disabled=!count
+ $('brief').innerHTML='<b>For the agent to review</b>'+count+' total. The barn owns '+own+' and boards '+board+'. Of the '+board+' boarded, '+train+' are in training. Confirm ownership and activities on the call.'
+}
+function showNote(){if(values.own+values.board>0){hasNote=true;paint()}}
+function selectDemo(id){for(const k of ['flood','barn']){$(k).hidden=k!==id;$('tab-'+k).setAttribute('aria-pressed',String(id===k))}}
+if($('screen'))route(false)
+if($('barn'))resetBarn()
+if($('tab-flood'))selectDemo('flood')
+</script></html>
